@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: setia-makeup-demo
+    runtime: static
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && SETIA_STATIC_EXPORT=1 pnpm build
+    staticPublishPath: out
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: SKIP_INSTALL_DEPS
+        value: true
