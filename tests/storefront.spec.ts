@@ -36,10 +36,10 @@ test('demo checkout validates and accepts Persian digits without network submiss
  const stored=await page.evaluate(()=>localStorage.getItem('setia-store-v1'));expect(stored).not.toContain('آزمایشی');expect(JSON.parse(stored!).cart).toEqual([]);
 });
 test('navigation, slider, collections and screenshots',async({page,isMobile},testInfo)=>{
- await page.goto('/');await page.evaluate(()=>document.fonts.ready);await expect(page.locator('.hero h1')).toContainText('ستیا');
+ await page.goto('/');await page.getByRole('button',{name:'توقف اسلایدر',exact:true}).click();await page.evaluate(()=>document.fonts.ready);await expect(page.locator('.campaign-copy h1')).toContainText('زیبایی');
  await page.screenshot({path:`docs/screenshots/${testInfo.project.name}-home.png`,fullPage:true});
  await page.screenshot({path:`docs/screenshots/${testInfo.project.name}-home-viewport.png`});
- await page.getByRole('button',{name:'اسلاید بعدی'}).click();await expect(page.locator('.hero h1')).toContainText('خودت');
+ await page.getByRole('button',{name:'اسلاید بعدی'}).click();await expect(page.locator('.campaign-copy h1')).toContainText('خودت');
  await page.getByRole('tab',{name:'تازه‌رسیده‌ها'}).click();await expect(page.locator('#collection-panel .product-card').first()).toContainText('لوسیون');
  if(isMobile){await page.getByRole('button',{name:'باز کردن منو'}).click();await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('dialog').getByRole('link',{name:'مراقبت پوست',exact:true}).click();await expect(page).toHaveURL(/category\/skin/);await expect(page.getByRole('dialog')).not.toBeVisible();}
  else{await page.getByRole('button',{name:'دسته‌بندی محصولات'}).click();await expect(page.locator('.mega-menu')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('.mega-menu')).not.toBeVisible();}
