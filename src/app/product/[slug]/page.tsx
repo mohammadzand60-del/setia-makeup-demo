@@ -1,0 +1,7 @@
+import { notFound } from 'next/navigation';
+import { categories,products,getProduct } from '@/lib/catalog';
+import { ProductDetail,ProductGrid } from '@/components/products';
+import { Breadcrumb } from '@/components/common';
+export function generateStaticParams(){return products.map(p=>({slug:p.slug}));}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const p=getProduct((await params).slug);return {title:p?.title||'محصول پیدا نشد',description:p?.short};}
+export default async function Page({params}:{params:Promise<{slug:string}>}){const p=getProduct((await params).slug);if(!p)notFound();const c=categories.find(c=>c.slug===p.category)!;return <div className="container page-space"><Breadcrumb items={[{title:'فروشگاه',href:'/shop'},{title:c.title,href:`/category/${c.slug}`},{title:p.title}]}/><ProductDetail product={p}/><section className="product-description"><h2>درباره این محصول</h2><p>{p.description}</p><h3>پیش از استفاده</h3><p>این صفحه کاربرد فروشگاه را نمایش می‌دهد و راهنمای مصرف یک کالای واقعی نیست. هنگام خرید محصول واقعی، روش استفاده و هشدارهای روی بسته‌بندی را بخوانید. برای مشکلات پوستی یا حساسیت، از متخصص راهنمایی بگیرید.</p></section><section className="related"><div className="section-heading"><h2>شاید این‌ها را هم دوست داشته باشی</h2></div><ProductGrid items={[...products.filter(x=>x.category===p.category&&x.id!==p.id),...products.filter(x=>x.category!==p.category)].slice(0,4)}/></section></div>;}

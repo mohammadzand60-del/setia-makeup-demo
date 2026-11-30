@@ -1,0 +1,38 @@
+{
+  "tool": "Built-in image_gen",
+  "hero": "Use case: product-mockup. Asset: premium Persian beauty store SETIA MAKEUP homepage hero photograph, wide landscape 1536x1024. An editorial still life of original luxury beauty packaging on soft dusty rose and ivory sculptural stone plinths: frosted glass serum bottle with champagne metal dropper, ivory cream jar, dusty plum tall bottle, a nude lipstick with gold case, delicate dried pale flowers at edge. Background warm blush plaster wall, diagonal late afternoon window light and botanical shadow, subtle organic shadows, tactile stone and frosted glass. Products grouped center-left, image will occupy left half of RTL website. Refined real studio photography, restrained sophisticated muted palette #754D58 #F6EDEB #C7A07A. Small tasteful printed SETIA wordmark on packaging. No promotional text, no watermark, no real brand logos.",
+  "products": [
+    {
+      "key": "serum",
+      "prompt": "Use case: product-mockup. Asset: luxury SETIA demo cosmetics catalog photograph. a single small frosted glass skincare serum bottle with ivory dropper and champagne collar. Centered, isolated on a seamless extremely light warm ivory background #faf7f3, gentle soft realistic shadow underneath. Front three-quarter photographic view, entire product fully visible, occupies 65 percent of image height, lots of breathing space. Refined minimalist label reads SETIA with tiny MAKEUP underneath. Original fictional brand only. Extremely photorealistic studio product photography, soft diffused lighting, no props, no other text, no watermarks. Square format."
+    },
+    {
+      "key": "lipstick",
+      "prompt": "Use case: product-mockup. Asset: luxury SETIA demo cosmetics catalog photograph. a single dusty rose nude lipstick, exposed slanted lipstick bullet in an open champagne metal rectangular case, cap standing beside it. Centered, isolated on a seamless extremely light warm ivory background #faf7f3, gentle soft realistic shadow underneath. Front three-quarter photographic view, entire product fully visible, occupies 65 percent of image height, lots of breathing space. Refined minimalist label reads SETIA with tiny MAKEUP underneath. Original fictional brand only. Extremely photorealistic studio product photography, soft diffused lighting, no props, no other text, no watermarks. Square format."
+    },
+    {
+      "key": "cream",
+      "prompt": "Use case: product-mockup. Asset: luxury SETIA demo cosmetics catalog photograph. a single low frosted ivory moisturizer jar with brushed champagne metal lid. Centered, isolated on a seamless extremely light warm ivory background #faf7f3, gentle soft realistic shadow underneath. Front three-quarter photographic view, entire product fully visible, occupies 65 percent of image height, lots of breathing space. Refined minimalist label reads SETIA with tiny MAKEUP underneath. Original fictional brand only. Extremely photorealistic studio product photography, soft diffused lighting, no props, no other text, no watermarks. Square format."
+    },
+    {
+      "key": "perfume",
+      "prompt": "Use case: product-mockup. Asset: luxury SETIA demo cosmetics catalog photograph. a single rectangular transparent perfume bottle containing pale amber liquid, architectural plum colored cap. Centered, isolated on a seamless extremely light warm ivory background #faf7f3, gentle soft realistic shadow underneath. Front three-quarter photographic view, entire product fully visible, occupies 65 percent of image height, lots of breathing space. Refined minimalist label reads SETIA with tiny MAKEUP underneath. Original fictional brand only. Extremely photorealistic studio product photography, soft diffused lighting, no props, no other text, no watermarks. Square format."
+    },
+    {
+      "key": "mascara",
+      "prompt": "Use case: product-mockup. Asset: luxury SETIA demo cosmetics catalog photograph. a single deep plum mascara cylinder with champagne collar, its open wand with black bristles beside it. Centered, isolated on a seamless extremely light warm ivory background #faf7f3, gentle soft realistic shadow underneath. Front three-quarter photographic view, entire product fully visible, occupies 65 percent of image height, lots of breathing space. Refined minimalist label reads SETIA with tiny MAKEUP underneath. Original fictional brand only. Extremely photorealistic studio product photography, soft diffused lighting, no props, no other text, no watermarks. Square format."
+    },
+    {
+      "key": "foundation",
+      "prompt": "Use case: product-mockup. Asset: luxury SETIA demo cosmetics catalog photograph. a single frosted glass foundation bottle containing light beige liquid with an ivory pump and champagne collar. Centered, isolated on a seamless extremely light warm ivory background #faf7f3, gentle soft realistic shadow underneath. Front three-quarter photographic view, entire product fully visible, occupies 65 percent of image height, lots of breathing space. Refined minimalist label reads SETIA with tiny MAKEUP underneath. Original fictional brand only. Extremely photorealistic studio product photography, soft diffused lighting, no props, no other text, no watermarks. Square format."
+    },
+    {
+      "key": "tube",
+      "prompt": "Use case: product-mockup. Asset: luxury SETIA demo cosmetics catalog photograph. a single ivory cosmetic sunscreen squeeze tube with subtle plum lettering and champagne flip cap. Centered, isolated on a seamless extremely light warm ivory background #faf7f3, gentle soft realistic shadow underneath. Front three-quarter photographic view, entire product fully visible, occupies 65 percent of image height, lots of breathing space. Refined minimalist label reads SETIA with tiny MAKEUP underneath. Original fictional brand only. Extremely photorealistic studio product photography, soft diffused lighting, no props, no other text, no watermarks. Square format."
+    },
+    {
+      "key": "cleanser",
+      "prompt": "Use case: product-mockup. Asset: luxury SETIA demo cosmetics catalog photograph. a single tall translucent pale sage cleansing gel pump bottle, cream pump top. Centered, isolated on a seamless extremely light warm ivory background #faf7f3, gentle soft realistic shadow underneath. Front three-quarter photographic view, entire product fully visible, occupies 65 percent of image height, lots of breathing space. Refined minimalist label reads SETIA with tiny MAKEUP underneath. Original fictional brand only. Extremely photorealistic studio product photography, soft diffused lighting, no props, no other text, no watermarks. Square format."
+    }
+  ]
+}

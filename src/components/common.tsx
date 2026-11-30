@@ -1,0 +1,4 @@
+import Link from 'next/link';
+export function PageHeading({title,copy,kicker='دنیای ستیا'}:{title:string;copy?:string;kicker?:string}){return <header className="page-heading"><span className="eyebrow">{kicker}</span><h1>{title}</h1>{copy&&<p>{copy}</p>}</header>;}
+export function Breadcrumb({items}:{items:{title:string;href?:string}[]}){return <nav className="breadcrumb" aria-label="مسیر صفحه"><Link href="/">خانه</Link>{items.map((item,i)=><span key={i}><span aria-hidden="true"> / </span>{item.href?<Link href={item.href}>{item.title}</Link>:<span aria-current="page">{item.title}</span>}</span>)}</nav>;}
+export function EmptyState({title,copy,href='/shop',label='کشف محصولات'}:{title:string;copy:string;href?:string;label?:string}){return <div className="empty-state"><img src="/brand/monogram.svg" alt="" width="62" height="62"/><h2>{title}</h2><p>{copy}</p><Link className="button primary" href={href}>{label}</Link></div>;}
