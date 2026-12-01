@@ -9,6 +9,7 @@ import { useStore } from '@/lib/store';
 export function Header(){
  const {cart,wishlist,storageError}=useStore();const [menu,setMenu]=useState(false);const [mega,setMega]=useState(false);
  const path=usePathname();const drawer=useRef<HTMLDialogElement>(null);const menuButton=useRef<HTMLButtonElement>(null);
+ const searchAction=`${process.env.NEXT_PUBLIC_SETIA_BASE_PATH ?? ''}/shop/`;
  useEffect(()=>{if(menu){drawer.current?.showModal();document.body.style.overflow='hidden';}else{drawer.current?.close();document.body.style.overflow='';}return ()=>{document.body.style.overflow='';};},[menu]);
  const close=()=>{setMenu(false);setMega(false);menuButton.current?.focus();};
  return <>
@@ -18,7 +19,7 @@ export function Header(){
    <div className="header-main container">
     <button className="icon-button mobile-only" aria-label="باز کردن منو" aria-expanded={menu} ref={menuButton} onClick={()=>setMenu(true)}><Menu/></button>
     <Link href="/" className="logo-link" aria-label="ستیا میکاپ، صفحه اصلی"><img src="/brand/logo-horizontal.svg" alt="ستیا میکاپ | SETIA MAKEUP" width="188" height="58"/></Link>
-    <form action="/shop" className="header-search" role="search"><Search size={20}/><input name="q" aria-label="جستجوی محصول" placeholder="دنبال چی می‌گردی؟ محصول، دسته یا مجموعه..."/><button type="submit">جستجو</button></form>
+    <form action={searchAction} className="header-search" role="search"><Search size={20}/><input name="q" aria-label="جستجوی محصول" placeholder="دنبال چی می‌گردی؟ محصول، دسته یا مجموعه..."/><button type="submit">جستجو</button></form>
     <div className="header-actions">
      <Link href="/account" className="account-link"><UserRound size={21}/><span>حساب من</span></Link><span className="header-divider"/>
      <Link className="icon-button" href="/wishlist" aria-label={`علاقه‌مندی‌ها، ${wishlist.length} محصول`}><Heart size={22}/>{wishlist.length>0&&<b className="count">{money(wishlist.length)}</b>}</Link>
@@ -32,7 +33,7 @@ export function Header(){
     {['face','eyes','lips','skin','hair','fragrance'].map(s=>{const c=categories.find(c=>c.slug===s)!;return <Link key={s} aria-current={path===`/category/${s}`?'page':undefined} href={`/category/${s}`}>{c.title}</Link>;})}
     <Link href="/brands">برندها</Link><Link href="/blog">مجله زیبایی</Link><Link className="sale-link" href="/shop?sale=1"><Sparkles size={15}/> پیشنهادهای ویژه</Link>
    </nav>
-   <form action="/shop" className="mobile-search" role="search"><Search size={18}/><input name="q" aria-label="جستجوی محصول در موبایل" placeholder="جستجو در دنیای ستیا"/><button type="submit">جستجو</button></form>
+   <form action={searchAction} className="mobile-search" role="search"><Search size={18}/><input name="q" aria-label="جستجوی محصول در موبایل" placeholder="جستجو در دنیای ستیا"/><button type="submit">جستجو</button></form>
   </header>
   <dialog className="mobile-drawer" ref={drawer} onCancel={()=>setMenu(false)} aria-label="منوی محصولات"><div className="drawer-head"><img src="/brand/logo-horizontal.svg" alt="ستیا" width="150" height="46"/><button className="icon-button" aria-label="بستن منو" onClick={close}><X/></button></div><Link onClick={close} href="/shop">همه محصولات</Link>{categories.map(c=><Link key={c.slug} href={`/category/${c.slug}`} onClick={close}>{c.title}</Link>)}<Link href="/brands" onClick={close}>برندها</Link><Link href="/shop?sale=1" onClick={close}>تخفیف‌ها</Link><Link href="/blog" onClick={close}>مجله زیبایی</Link><Link href="/account" onClick={close}>حساب من</Link></dialog>
   {storageError&&<p className="storage-notice" role="status">ذخیره‌سازی مرورگر در دسترس نیست؛ سبد و علاقه‌مندی‌ها فقط تا زمان باز بودن صفحه حفظ می‌شوند.</p>}
